@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8158195429244702365}
   - component: {fileID: 1153422374164759990}
+  - component: {fileID: 5615989667914430597}
+  - component: {fileID: 9151844654690034458}
   m_Layer: 0
   m_Name: Tree
   m_TagString: Untagged
@@ -91,3 +93,38 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!136 &5615989667914430597
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3571112461558127922}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.10297035
+  m_Height: 0.74000007
+  m_Direction: 1
+  m_Center: {x: -0.011580432, y: 0.35793003, z: 0.009317394}
+--- !u!114 &9151844654690034458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3571112461558127922}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1743217274ba5b4d8aea200eb669287, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard

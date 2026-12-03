@@ -7,17 +7,31 @@ public class Movement : MonoBehaviour
     private Rigidbody rb;
     private Vector3 moveInput;
     private Vector3 lastFacingDirection = Vector3.right;
+    [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private bool spriteFacesRight = true;
     private Dash dash;
+    private Animator animator;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
         dash = GetComponent<Dash>();
+        animator = GetComponent<Animator>();
     }
 
     void FixedUpdate()
     {
         if(dash != null && dash.IsDashing) return;
+
+        if (moveInput.x > 0.01f)
+            spriteRenderer.flipX = !spriteFacesRight;
+        else if (moveInput.x < -0.01f)
+            spriteRenderer.flipX = spriteFacesRight;
+    
         Vector3 moveDirection = new Vector3(moveInput.x, 0 ,moveInput.z);
+
+        bool isMoving = moveDirection.magnitude > 0.1f;
+        animator.SetBool("isMoving", isMoving);
         
         if(moveDirection.magnitude > 1F) moveDirection.Normalize();
 

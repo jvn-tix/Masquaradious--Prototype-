@@ -8,9 +8,14 @@ public class Dash : MonoBehaviour
     [SerializeField] private float dashDuration = 0.2f;
     [SerializeField] private float dashCooldown = 1f;
     [SerializeField] private bool ResetDash = true;
+    [SerializeField] private Transform spriteTransform;
+    [SerializeField] private Vector3 dashScale = new Vector3(1.4f, 0.7f, 1f);
+    [SerializeField] private float scaleReturnTime = 0.1f;
+    [SerializeField] private TrailRenderer trail;
 
     private Rigidbody rb;
     private Vector3 dashDirection;
+    private Vector3 originalScale;
 
     private Vector3 currentMovementDir;
     private Vector3 fallbackDirection = Vector3.forward;
@@ -21,6 +26,8 @@ public class Dash : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        originalScale = spriteTransform.localScale;
+        trail.emitting = false;
     }
 
     void FixedUpdate()
@@ -55,10 +62,30 @@ public class Dash : MonoBehaviour
     {
         isDashing = true;
         canDash = false;
+        spriteTransform.localScale = Vector3.Scale(originalScale, dashScale);
+        trail.Clear();
+        trail.emitting = true;
         yield return new WaitForSeconds(dashDuration);
         isDashing = false;
+        trail.emitting = false;
+        StartCoroutine(ReturnScale());
         if (ResetDash) rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0);
         yield return new WaitForSeconds(dashCooldown);
         canDash = true;
+    }
+
+    private IEnumerator ReturnScale()
+    {
+        Vector3 startScale = spriteTransform.localScale;
+        float t = 0f;
+
+        while (t < scaleReturnTime)
+        {
+            t += Time.deltaTime;
+            spriteTransform.localScale = Vector3.Lerp(startScale, originalScale, t / scaleReturnTime);
+            yield return null;
+        }
+
+        spriteTransform.localScale = originalScale;
     }
 }
