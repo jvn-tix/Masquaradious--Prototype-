@@ -4,11 +4,14 @@ using UnityEngine.InputSystem;
 public class Movement : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5f;
+    [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private bool spriteFacesRight = true;
+
     private Rigidbody rb;
     private Vector3 moveInput;
     private Vector3 lastFacingDirection = Vector3.right;
-    [SerializeField] private SpriteRenderer spriteRenderer;
-    [SerializeField] private bool spriteFacesRight = true;
+    private Knockback knockback;
+    public Vector3 FacingDirection => lastFacingDirection;
     private Dash dash;
     private Animator animator;
 
@@ -17,11 +20,18 @@ public class Movement : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         dash = GetComponent<Dash>();
         animator = GetComponent<Animator>();
+        knockback = GetComponent<Knockback>();
     }
 
     void FixedUpdate()
     {
         if(dash != null && dash.IsDashing) return;
+
+        if (knockback != null && knockback.IsKnockedBack)
+        {
+            animator.SetBool("isMoving", false);
+            return;
+        }
 
         if (moveInput.x > 0.01f)
             spriteRenderer.flipX = !spriteFacesRight;
