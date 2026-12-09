@@ -45,7 +45,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -267,9 +267,9 @@ TextureImporter:
       name: MainTiles_7
       rect:
         serializedVersion: 2
-        x: 0
+        x: 80
         y: 144
-        width: 160
+        width: 80
         height: 92
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -373,6 +373,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: MainTiles_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 144
+        width: 80
+        height: 92
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 25, y: 47, z: 25, w: 22}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f01ff4c8c3d582e42a7d20a60cf4fc9e
+      internalID: 853793885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -393,6 +415,7 @@ TextureImporter:
       MainTiles_1: -289060214
       MainTiles_10: 459558813
       MainTiles_11: 1823671745
+      MainTiles_12: 853793885
       MainTiles_2: -818360549
       MainTiles_3: -1307508309
       MainTiles_4: -1028009879

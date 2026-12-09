@@ -9,19 +9,28 @@ public class CameraFollow : MonoBehaviour
     private Vector3 offset;
     private Vector3 velocity;
 
-    void Start()
+    void Awake()
     {
         offset = transform.position - target.position;
     }
 
+    private Vector3 GetDesiredPosition()
+    {
+        Vector3 pos = target.position + offset;
+        pos.x = Mathf.Clamp(pos.x, minX, maxX);
+        pos.z = Mathf.Clamp(pos.z, minZ, maxZ);
+        return pos;
+    }
+
     void LateUpdate()
     {
-        Vector3 desiredPosition = target.position + offset;
-
-        desiredPosition.x = Mathf.Clamp(desiredPosition.x, minX, maxX);
-        desiredPosition.z = Mathf.Clamp(desiredPosition.z, minZ, maxZ);
-        
         transform.position = Vector3.SmoothDamp(
-            transform.position, desiredPosition, ref velocity, smoothTime);
+            transform.position, GetDesiredPosition(), ref velocity, smoothTime);
+    }
+
+    public void SnapToTarget()
+    {
+        velocity = Vector3.zero;
+        transform.position = GetDesiredPosition();
     }
 }
